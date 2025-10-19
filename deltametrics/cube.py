@@ -195,15 +195,8 @@ class BaseCube(abc.ABC):
         variables : :obj:`list` of :obj:`str`, :obj:`str`
             Which variables to read into memory.
         """
-        if variables is True:  # special case, read all variables
-            variables = self._dataio.variables
-        elif type(variables) is str:
-            variables = [variables]
-        else:
-            raise TypeError('Invalid type for "variables": %s ' % variables)
-
-        for var in variables:
-            self._dataio.read(var)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def varset(self):

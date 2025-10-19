@@ -164,7 +164,8 @@ class VariableInfo(object):
     def vmax(self):
         """Limit the colormap or axes to this upper-bound value.
         """
-        return self._vmax
+        """TODO: Implement this function"""
+        pass
 
     @vmax.setter
     def vmax(self, var):
