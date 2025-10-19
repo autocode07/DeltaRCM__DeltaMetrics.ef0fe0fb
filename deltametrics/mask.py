@@ -753,13 +753,7 @@ class EdgeMask(BaseMask, OAM):
         """
         # if landmask and edgemask exist it is quick
         if hasattr(self, 'landmask') and hasattr(self, 'wetmask'):
-            try:
-                self.landmask = self.landmask.mask
-                self.wetmask = self.wetmask.mask
-            except Exception:
-                self.compute_shoremask(self.angle_threshold, **kwargs)
-                self.landmask = (self.shore_image < self.angle_threshold) * 1
-                self.wetmask = self.oceanmap * self.landmask
+            pass
         elif hasattr(self, 'wetmask'):
             try:
                 self.wetmask = self.wetmask.mask
