@@ -309,6 +309,23 @@ class ChannelMask(BaseMask, OAM):
                  angle_threshold=75,
                  is_mask=False,
                  **kwargs):
+
+        # write parameter values to self so they don't get lost
+        self.velocity_threshold = velocity_threshold
+
+        # assign **kwargs to self incase there are masks
+        for key, value in kwargs.items():
+            setattr(self, key, value)
+        if type(velocity) is np.ndarray:
+            self.velocity = velocity
+        else:
+            try:
+                self.velocity = velocity.__array__()
+            except Exception:
+                raise TypeError('Input velocity parameter is invalid. Must be'
+                                'a np.ndarray or a'
+                                'deltametrics.cube.CubeVariable object but it'
+                                'was a: ' + str(type(velocity)))
         """Initialize the ChannelMask.
 
         Intializing the channel mask requires a flow velocity field and an
@@ -351,24 +368,6 @@ class ChannelMask(BaseMask, OAM):
             Keyword arguments for :obj:`compute_shoremask`.
 
         """
-        super().__init__(mask_type='channel', data=topo)
-        if type(velocity) is np.ndarray:
-            self.velocity = velocity
-        else:
-            try:
-                self.velocity = velocity.__array__()
-            except Exception:
-                raise TypeError('Input velocity parameter is invalid. Must be'
-                                'a np.ndarray or a'
-                                'deltametrics.cube.CubeVariable object but it'
-                                'was a: ' + str(type(velocity)))
-
-        # assign **kwargs to self incase there are masks
-        for key, value in kwargs.items():
-            setattr(self, key, value)
-
-        # write parameter values to self so they don't get lost
-        self.velocity_threshold = velocity_threshold
         self.angle_threshold = angle_threshold
 
         if is_mask is False:
@@ -378,6 +377,7 @@ class ChannelMask(BaseMask, OAM):
         else:
             raise TypeError('is_mask must be a `bool`,'
                             'but was: ' + str(type(is_mask)))
+        super().__init__(mask_type='channel', data=topo)
 
     def compute_channelmask(self, **kwargs):
         """Compute the ChannelMask.
