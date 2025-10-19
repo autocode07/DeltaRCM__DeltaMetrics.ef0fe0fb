@@ -12,6 +12,31 @@ from skimage import measure
 class BaseMask(object):
     """Low-level base class to be inherited by all mask objects."""
 
+    def show(self, t=-1, **kwargs):
+        """Show the mask.
+
+        Parameters
+        ----------
+        t : int, optional
+            Value of time slice or integer from first dimension in 3D (t-x-y)
+            convention to display the mask from. Default is -1 so the 'final'
+            mask in time is displayed if this argument is not supplied.
+
+        Passes `**kwargs` to ``matplotlib.imshow``.
+        """
+        cmap = kwargs.pop('cmap', 'gray')
+        fig, ax = plt.subplots()
+        if hasattr(self, 'mask') and np.sum(self.mask) > 0:
+            ax.imshow(self.mask[t, :, :], cmap=cmap, **kwargs)
+            ax.set_title('A ' + self.mask_type + ' mask')
+        else:
+            raise AttributeError('No mask computed and/or mask is all 0s.')
+        plt.draw()
+
+    @data.setter
+    def data(self, var):
+        self._data = var
+
     def __init__(self, mask_type, data):
         """Initialize the base mask attributes and methods."""
         self.mask_type = mask_type
@@ -46,10 +71,6 @@ class BaseMask(object):
         """
         return self._data
 
-    @data.setter
-    def data(self, var):
-        self._data = var
-
     @property
     def mask(self):
         """ndarray : Binary mask values.
@@ -57,27 +78,6 @@ class BaseMask(object):
         Read-only mask attribute.
         """
         return self._mask
-
-    def show(self, t=-1, **kwargs):
-        """Show the mask.
-
-        Parameters
-        ----------
-        t : int, optional
-            Value of time slice or integer from first dimension in 3D (t-x-y)
-            convention to display the mask from. Default is -1 so the 'final'
-            mask in time is displayed if this argument is not supplied.
-
-        Passes `**kwargs` to ``matplotlib.imshow``.
-        """
-        cmap = kwargs.pop('cmap', 'gray')
-        fig, ax = plt.subplots()
-        if hasattr(self, 'mask') and np.sum(self.mask) > 0:
-            ax.imshow(self.mask[t, :, :], cmap=cmap, **kwargs)
-            ax.set_title('A ' + self.mask_type + ' mask')
-        else:
-            raise AttributeError('No mask computed and/or mask is all 0s.')
-        plt.draw()
 
 
 class OAM(object):
