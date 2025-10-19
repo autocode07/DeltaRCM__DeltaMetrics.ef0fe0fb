@@ -237,23 +237,6 @@ class OAM(object):
         c1 = len(Shallowsea[0])
         maxtheta = np.zeros((numviews, c1))
 
-        # compute angle between each shallowsea and shoreborder point
-        for i in range(c1):
-
-            diff = shoreandborder - Shallowsea[:, i, np.newaxis]
-            x = diff[0]
-            y = diff[1]
-
-            angles = np.arctan2(x, y)
-            angles = np.sort(angles) * 180. / np.pi
-
-            dangles = angles[1:] - angles[:-1]
-            dangles = np.concatenate((dangles,
-                                      [360 - (angles.max() - angles.min())]))
-            dangles = np.sort(dangles)
-
-            maxtheta[:, i] = dangles[-numviews:]
-
         # set up arrays for tracking the shore points and  their angles
         allshore = np.array(np.where(edges > 0))
         c3 = len(allshore[0])
